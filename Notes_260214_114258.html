@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff4e8a, #ff6fa5);
+    text-align: center;
+    color: white;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Floating glowing lights */
+.light {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 6s linear infinite;
+    z-index: 0;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(-10vh); opacity: 1; }
+}
+
+.container {
+    margin-top: 60px;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 48px;
+}
+
+p {
+    font-size: 28px;
+    line-height: 1.8;
+    font-weight: bold;
+}
+
+.btn {
+    margin-top: 40px;
+    padding: 16px 30px;
+    font-size: 22px;
+    border: none;
+    border-radius: 40px;
+    background-color: white;
+    color: #ff2e63;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hidden-message {
+    display: none;
+    margin-top: 30px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Falling hearts */
+.falling-heart {
+    position: fixed;
+    top: -10px;
+    font-size: 30px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Screen shake */
+@keyframes shake {
+    0% { transform: translate(1px, 1px); }
+    25% { transform: translate(-1px, -2px); }
+    50% { transform: translate(-3px, 1px); }
+    75% { transform: translate(2px, 2px); }
+    100% { transform: translate(1px, -1px); }
+}
+
+.shake {
+    animation: shake 0.4s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+<h1>Happy Valentine's Day 💖</h1>
+
+<p>
+Aapne mujhe kaha tha ki kab tak saath dega tu mera... <br><br>
+
+Toh main kehna chahunga kii jab tak main zinda hu tab takkk ❤️ <br><br>
+
+Aurrr maii bhagnee walo mein see nahii nibhane walo mein se hu 💘 <br><br>
+
+Aap itni tension mat liya karo mai kahi nahi jaauuu 😌 <br><br>
+
+Haan shadi ke baad ka pata nahi tab saath lekar jaaunga 😅😅
+</p>
+
+<button class="btn" onclick="showSurprise()">Click for Surprise 💌</button>
+
+<div class="hidden-message" id="message">
+I Loveeee Youuuu Sooo Muchhhhh Babyyyyyy 😘💖 <br>
+(haan aapne mana kiya tha baby bolne se butt youu are my babyy my cutieeeee mai toh bolungaa 😘)
+</div>
+
+</div>
+
+<script>
+/* Generate floating lights */
+for (let i = 0; i < 20; i++) {
+    let light = document.createElement("div");
+    light.classList.add("light");
+    light.style.left = Math.random() * 100 + "vw";
+    light.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(light);
+}
+
+function showSurprise() {
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("main").classList.add("shake");
+    setTimeout(() => {
+        document.getElementById("main").classList.remove("shake");
+    }, 400);
+
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("falling-heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+}
+</script>
+
+</body>
+</html>
